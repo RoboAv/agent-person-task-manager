@@ -1,0 +1,91 @@
+/* Context menus */
+.menu { position: relative }
+.popup {
+  position: absolute; z-index: 8; min-width: 210px; max-width: min(275px,90vw); padding: 6px; top: calc(100% + 6px);
+  border: 1px solid var(--border); border-radius: 13px; background: #fff; box-shadow: 0 8px 26px #20234516,0 2px 6px #11123208;
+}
+.popup.right { right: 0 }
+.popup.left { left: 0 }
+.popup button { width: 100%; justify-content: flex-start; padding: 9px 10px; font-size: 13.5px; text-align: left; border-radius: 8px; gap: 10px; overflow-wrap: anywhere }
+.popup button:hover { background: #f6f6fb }
+.popup .lucide { width: 16px; height: 16px }
+.popup button .tick { color: var(--purple); margin-left: auto }
+.menu-caption { color: var(--muted); font-size: 12px; padding: 8px 10px 4px }
+.popup .status { font-weight: 500 }
+.agent-filter .popup,.more-filters .popup { max-height: min(480px,65dvh); overflow-y: auto }
+.more-filters .popup button { padding-block: 7px }
+
+/* Agent directory and history */
+.agent-card { flex-direction: column; align-items: stretch; gap: 24px; text-align: left; padding: 21px; overflow-wrap: anywhere }
+.agent-card .inline { gap: 14px }
+.agent-card .inline svg { margin-left: auto; color: var(--muted) }
+.agent-card p { font-size: 13px; margin-top: 3px }
+.agent-card .between { color: var(--muted); font-size: 12.5px; flex-wrap: wrap }
+.agent-status { background: #f0f2f7; color: #666b80; padding: 4px 9px; border-radius: 6px; font-weight: 560 }
+.agent-status.online { background: #e7faf3; color: #168668 }
+.instructions { margin-top: 30px; padding: 24px; overflow-wrap: anywhere }
+.instructions h2 { display: flex; align-items: center; gap: 9px; font-size: 18px }
+.instructions ol { padding-left: 20px; line-height: 1.75; color: var(--secondary) }
+.instructions li { margin-bottom: 7px }
+.instructions h2 + p, details > p, details > div { margin-top: 10px }
+.instructions details { margin-top: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px }
+summary { font-size: 13px; font-weight: 590; cursor: pointer; color: var(--purple) }
+.orchestrator { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--purple); font-size: 12px; font-weight: 570 }
+.agent-card .orchestrator svg { color: inherit; margin: 0 }
+.access-choice { display: flex; flex-direction: row; align-items: flex-start; gap: 12px; padding: 13px; background: #f7f7fd; border-radius: 10px; cursor: pointer }
+.access-choice input { width: 18px; height: 18px; flex-shrink: 0; min-height: 0; margin: 1px 0; box-shadow: none; accent-color: var(--purple) }
+.access-choice span span { display: block; margin-top: 3px; color: var(--secondary); font-weight: 430 }
+.mcp-address { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin: 7px 0 }
+.history-switch { margin: 0 auto 24px 0; width: fit-content }
+.history-row { width: 100%; display: grid; grid-template-columns: 195px minmax(0,1fr) 170px auto; text-align: left; gap: 15px; padding: 18px 20px; overflow-wrap: anywhere }
+.history-row:not(:last-child) { border-bottom: 1px solid #edf0f6 }
+.history-row:hover { background: #fdfcff; color: var(--purple) }
+.history-row strong { font-weight: 565; letter-spacing: -.01em }
+.history-row .event-name { color: var(--secondary); font-size: 13px }
+.history-row svg { color: var(--muted) }
+
+/* Dialogs and forms */
+:root:has(dialog[open]) { overflow: hidden }
+dialog,.login form { border: 0; color: var(--ink); padding: 0; width: min(550px,96%); background: white; border-radius: 20px; box-shadow: 0 18px 64px #15143e30 }
+dialog { max-height: 94dvh; overscroll-behavior: contain }
+dialog::backdrop { background: #18163655; backdrop-filter: blur(3px) }
+dialog.small { width: min(440px,96%) }
+.dialog-body { padding: 25px 28px 26px; overflow-wrap: anywhere }
+.dialog-head,.dialog-actions,.avatar-picker { display: flex; align-items: center; gap: 10px }
+.dialog-head { justify-content: space-between; margin-bottom: 20px }
+.dialog-head .icon-button { margin-right: -6px }
+.dialog-head h2 { font-size: 21px; letter-spacing: -.032em }
+.dialog-actions { margin-top: 5px; justify-content: flex-end; flex-wrap: wrap }
+.dialog-actions .text-button { font-size: 13.5px; margin-right: auto; height: 36px }
+.dialog-actions svg { width: 16px; height: 16px }
+.dialog-actions .lucide-play { width: 14px }
+.stack { display: flex; flex-direction: column; gap: 17px }
+.pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 570; color: #494f61; min-width: 0 }
+label input,select,textarea { display: block; width: 100%; min-height: 42px; border: 1px solid #dce0ea; border-radius: 9px; outline: none; padding: 9px 12px; background: white; color: var(--ink); font-size: 14px; font-weight: 440; box-shadow: 0 1px 2px #20234305 }
+textarea { resize: vertical; min-height: 64px; line-height: 1.45 }
+label input:focus,select:focus,textarea:focus,.search:focus-within { border-color: #9986f5; box-shadow: 0 0 0 3px #6844ef10 }
+.hint,.result,.config { font-size: 13px; border-radius: 10px; padding: 12px 14px; background: #f4f3fc; color: #595779 }
+.hint.error { background: #fff1f3; color: #b92646 }
+.dialog-body > .error { margin-top: 15px }
+.author { margin-top: -14px }
+.details h2 { font-size: 18px }
+.details .status { font-size: 13px }
+.pre,pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.pre { margin-top: 6px }
+.result { color: #286352; background: #f0faf7; font-size: 14px }
+.result .pre { color: #395c53 }
+.result button { font-size: 12px; color: #257963 }
+.task-info { display: grid; grid-template-columns: 126px 1fr; gap: 8px; align-items: center; padding: 14px 0; border-block: 1px solid var(--border); font-size: 13px; color: var(--secondary) }
+.task-info strong { font-weight: 570; color: var(--ink); letter-spacing: normal }
+.avatar-picker { justify-content: space-between; gap: 4px; max-width: 355px; margin-inline: auto }
+.avatar-picker button { padding: 5px; border-radius: 50%; border: 2px solid transparent }
+.avatar-picker button[aria-pressed=true] { border-color: var(--purple) }
+pre,code { font-family: Consolas,monospace; font-size: 13px; color: #50368c; background: #f3f1fc; border-radius: 4px }
+code { padding: 2px 4px }
+.config pre { line-height: 1.6; margin-bottom: 10px }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 10px; align-items: center; padding: 13px 17px; border-radius: 12px; background: #28263d; color: white; font-size: 14px; box-shadow: 0 6px 20px #28263d1c; max-width: 94%; width: max-content }
+.toast button { margin-left: 8px; color: #b8b5d0 }
+.login { display: flex; flex-direction: column; gap: 24px; align-items: center; justify-content: center; min-height: 100dvh; padding: 16px }
+.login form { padding: 35px; width: min(400px,100%); box-shadow: 0 10px 40px #35236210 }
+.login h1 { font-size: 22px; margin-top: 12px }

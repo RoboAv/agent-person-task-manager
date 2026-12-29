@@ -1,0 +1,87 @@
+.task-dialog .dialog-body, .task-dialog form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.task-dialog .dialog-body { max-height: 94dvh }
+.task-dialog .dialog-head { margin-bottom: 10px }
+.task-dialog .author { margin-top: -4px }
+.task-dialog .dialog-actions {
+  margin-top: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.task-content {
+  overflow-y: auto;
+  scroll-padding-block: 8px;
+  margin-inline: -8px;
+  padding: 4px 8px 14px;
+  gap: 14px;
+}
+.task-content > * { flex-shrink: 0 }
+.plan-field, .description-field {
+  field-sizing: content;
+  min-height: calc(3lh + 20px);
+  max-height: max(180px, 30dvh);
+}
+.description-field { min-height: calc(2lh + 20px) }
+.task-participants { display: grid; gap: 6px }
+.task-people summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 11px;
+  background: #f6f5fc;
+  border-radius: 9px;
+  color: #494f61;
+}
+.task-people summary::-webkit-details-marker { display: none }
+.task-people summary span {
+  margin-left: auto;
+  font-weight: 510;
+  text-align: right;
+  color: var(--purple);
+}
+.task-people details[open] summary svg:last-child { transform: rotate(180deg) }
+.task-people details[open] .task-names,
+.task-people details:not([open]) .task-tally,
+.task-people details:not([open]):not(:has(:checked)) + p { display: none }
+.task-people p { margin-top: 7px; color: var(--secondary) }
+.task-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+  gap: 5px;
+  margin-top: 6px;
+}
+.task-options label {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 6px 10px;
+}
+.task-options label:hover { background: #f7f7fc }
+.task-options label:has(:checked) { background: var(--light) }
+.task-options input {
+  margin: 0;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--purple);
+}
+.task-options input:focus-visible { outline: 2px solid #9785ff; outline-offset: 2px }
+.task-options small { display: block; font-size: 12px; font-weight: 440; color: var(--secondary) }
+@media (min-width: 520px) {
+  .task-dialog .assignment { grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 519px) {
+  .task-dialog .assignment label:first-child { grid-column: 1 / -1 }
+}
+@media (max-height: 360px) {
+  .task-dialog .dialog-body { max-height: none }
+}

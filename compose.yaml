@@ -1,0 +1,35 @@
+name: orbita
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3180"
+      PUBLIC_URL: "https://${DOMAIN:?Укажите DOMAIN в .env}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Укажите ADMIN_PASSWORD в .env}"
+      DB_PATH: /app/data/orbita.sqlite
+    volumes:
+      - tasks:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: "${DOMAIN:?Укажите DOMAIN в .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  tasks:
+  caddy_data:
+  caddy_config:

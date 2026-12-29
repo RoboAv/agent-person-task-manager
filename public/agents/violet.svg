@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="shell" x2=".25" y2="1">
+      <stop stop-color="#b49aff"/>
+      <stop offset=".48" stop-color="#9667ff"/>
+      <stop offset="1" stop-color="#6934dc"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".15" y2="1">
+      <stop stop-color="#191337"/>
+      <stop offset="1" stop-color="#382472"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d4c1ff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="40" r="40" fill="#eee8ff"/>
+  <g transform="rotate(-5 40 40)">
+    <path d="M40 24V12" stroke="#7743e1" stroke-width="4"/>
+    <circle cx="40" cy="11" r="5.5" fill="url(#shell)"/>
+    <circle cx="38.5" cy="9.4" r="1.7" fill="white" opacity=".7"/>
+    <rect x="3.5" y="35" width="73" height="19" rx="7" fill="#5b2db7"/>
+    <path d="M6.5 41v5m67-5v5" stroke="#a980ff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="10" y="20" width="60" height="48" rx="19" fill="url(#shell)"/>
+    <path d="M16 31q4-8 15-8h15" fill="none" stroke="#ddcfff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="16" y="29" width="48" height="32" rx="13" fill="#c6aaff"/>
+    <rect x="16" y="28" width="48" height="32" rx="13" fill="url(#glass)"/>
+    <path d="M20 42q0-11 11-11h21Q35 33 20 45" fill="#fff" opacity=".1"/>
+    <g fill="url(#light)">
+      <rect x="26" y="36" width="8" height="15" rx="4"/>
+      <rect x="46" y="36" width="8" height="15" rx="4"/>
+    </g>
+  </g>
+</svg>
